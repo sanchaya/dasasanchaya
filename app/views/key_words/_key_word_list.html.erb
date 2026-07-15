@@ -1,0 +1,14 @@
+<% if @keywords and params[:start_letter] %>
+  <p><span class="start_letter_header"><%= params[:start_letter] %></span> ಅಕ್ಷರದಿಂದ ಪ್ರಾರಂಭವಾಗುವ ಪದಗಳು</p>
+
+  <div style="line-height:3;" class="lazy-container" data-next-page="<%= @keywords.next_page %>" data-start-letter="<%= params[:start_letter] %>">
+    <%= render 'keyword_items' %>
+  </div>
+
+  <% if @keywords.next_page %>
+    <div class="lazy-loader" style="text-align:center;padding:20px;">
+      <p class="lazy-loader-msg">ಇನ್ನಷ್ಟು ಪದಗಳಿವೆ</p>
+      <button class="btn btn-primary load-more-btn">ಇನ್ನಷ್ಟು...</button>
+    </div>
+  <% end %>
+<% end %>

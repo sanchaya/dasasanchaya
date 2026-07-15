@@ -1,0 +1,6 @@
+<div class="aksharamaale">
+  <% @author_concordances.each do |author_concord| %>
+    <%= link_to author_concord.name, authors_path(start_letter: author_concord.name) %>
+    <span class="vowels_count">(<%= author_concord.count %>)</span>
+  <% end %>
+</div>

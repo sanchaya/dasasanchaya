@@ -1,0 +1,63 @@
+<div class="search-box">
+  <%= form_tag search_poems_path, name: "search_poem", id: "main_search", method: :get do %>
+    <div class="row">
+      <div class="col-md-8 col-md-offset-2">
+        <div class="input-group">
+          <%= text_field_tag :poem, params[:poem], class: "form-control search-query", id: "search-word", placeholder: "ಪದವನ್ನು ನಮೂದಿಸಿ...", autocomplete: "off" %>
+          <span class="input-group-btn">
+            <%= submit_tag t(:search), disable_with: "#{t :please_wait}...", class: "btn btn-primary" %>
+          </span>
+        </div>
+      </div>
+    </div>
+    <div class="row search-options">
+      <div class="col-md-8 col-md-offset-2">
+        <label class="radio-inline">
+          <%= radio_button_tag :search_type, "like_search", params[:search_type] != "exact_search" %>
+          <%= t :like %>
+        </label>
+        <label class="radio-inline">
+          <%= radio_button_tag :search_type, "exact_search", params[:search_type] == "exact_search" %>
+          <%= t :exact %>
+        </label>
+        <span class="search-author-select">
+          <%= select_tag "author", options_from_collection_for_select(Author.all, "id", "name", params[:author]), prompt: t(:all), class: "form-control input-sm" %>
+        </span>
+        <span class="search-ankitha-select">
+          <%= select_tag "ankitanaama", options_for_select(["ವಿಠಲ", "ಪುರಂದರ", "ಕನಕ", "ಮಹಿಪತಿ", "ಜಗನ್ನಾಥ", "ಗೋಪಾಲ", "ಗೋಪಾಲಕೃಷ್ಣ", "ಹೆಲವ", "ಚಿಚ್ಚಿ", "ಹರಿದಾಸ", "ವ್ಯಾಸರಾಯ", "ವಾದಿರಾಜ", "ವಸುದೇವ", "ಗೋಪಾಳ"], params[:ankitanaama]), prompt: "ಅಂಕಿತನಾಮ", class: "form-control input-sm" %>
+        </span>
+      </div>
+    </div>
+  <% end %>
+</div>
+
+<script type="text/javascript">
+  $(function() {
+    var cache = {};
+    $('#search-word').typeahead({
+      source: function(query, process) {
+        if (query.length < 2) return;
+        if (cache[query]) {
+          process(cache[query]);
+          return;
+        }
+        $.getJSON('/poems/autocomplete', { q: query }, function(data) {
+          cache[query] = data;
+          process(data);
+        });
+      }
+    });
+  });
+</script>
+
+<% if @total_count %>
+  <div class="total-count-box">
+    <p>
+      ಒಟ್ಟು <strong><%= @total_count %></strong> ಕಡೆಗಳಲ್ಲಿ,
+      <strong><%= @authors_count %></strong> ದಾಸರು,
+      <strong><%= @poems_count %></strong> ಕೀರ್ತನೆಗಳಲ್ಲಿ ಈ ಪದವನ್ನು ಬಳಸಿರುತ್ತಾರೆ
+    </p>
+  </div>
+<% end %>
+
+

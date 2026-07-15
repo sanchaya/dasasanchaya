@@ -1,0 +1,10 @@
+<% @keywords.each do |keyword| %>
+  <span class="keyword-pill">
+    <%= link_to(search_poems_path(poem: keyword.word), title: "#{keyword.word} ಪದದ ಹುಡುಕಾಟ") do %>
+      <%= keyword.word %>
+      <span style="color:#cd5c5c;"><%= keyword.poem_ids.count %></span>,
+      <span style="color:#4682b4;"><%= keyword.author_ids.uniq.count %></span>
+    <% end %>
+  </span>
+<% end %>
+<span class="lazy-next-page" style="display:none;"><%= @keywords.next_page %></span>

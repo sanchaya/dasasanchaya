@@ -1,0 +1,10 @@
+<div class="aksharamaale">
+  <% @key_word_concordances.each do |key_word_concord| %>
+    <%= link_to key_word_concord.name, key_words_path(start_letter: key_word_concord.name) %>
+    <span class="vowels_count">(<%= key_word_concord.count %>)</span>
+  <% end %>
+  <div style="margin-top:10px;font-size:12px;text-align:center;line-height:1.8;">
+    <span style="color:#cd5c5c;">ಕೀರ್ತನೆಗಳು</span>,
+    <span style="color:#4682b4;">ದಾಸರು</span>
+  </div>
+</div>

@@ -1,0 +1,10 @@
+<div class="lazy-container" data-next-page="<%= @poems.next_page %>" data-start-letter="<%= params[:start_letter] %>">
+  <%= render 'poem_items' %>
+</div>
+
+<% if @poems.next_page %>
+  <div class="lazy-loader" style="text-align:center;padding:20px;">
+    <p class="lazy-loader-msg">ಇನ್ನಷ್ಟು ಕೀರ್ತನೆಗಳಿವೆ</p>
+    <button class="btn btn-primary load-more-btn">ಇನ್ನಷ್ಟು...</button>
+  </div>
+<% end %>

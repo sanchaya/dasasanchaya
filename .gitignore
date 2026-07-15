@@ -1,0 +1,36 @@
+# Ignore vendor/bundle - bundle install directory
+vendor/bundle/
+
+# Ignore compiled assets
+public/assets/
+
+# Ignore log files
+*.log
+log/
+
+# Ignore tmp files
+tmp/
+
+# Ignore database
+*.sqlite3
+*.sqlite3-journal
+
+# Ignore IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Ignore OS files
+.DS_Store
+Thumbs.db
+
+# Ignore Ruby version files
+.ruby-version
+.ruby-gemset
+
+# Ignore coverage
+coverage/
+
+# Ignore test results
+*.gemspec

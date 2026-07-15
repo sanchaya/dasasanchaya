@@ -1,0 +1,507 @@
+/*
+ * This is a manifest file that'll be compiled into application.css, which will include all the files
+ * listed below.
+ *
+ * Any CSS and SCSS file within this directory, lib/assets/stylesheets, vendor/assets/stylesheets,
+ * or vendor/assets/stylesheets of plugins, if any, can be referenced here using a relative path.
+ *
+ *= require_self
+ *= require font-awesome
+ *= require_tree .
+ */
+
+body {
+  padding-top: 70px;
+  font-family: 'Noto Sans Kannada', serif !important;
+  background-color: #fff;
+  color: #333;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+body, p, ol, ul, td {
+  font-family: 'Noto Sans Kannada', serif !important;
+}
+
+a {
+  color: #0044CC;
+}
+
+a:hover {
+  color: #003399;
+  text-decoration: underline;
+}
+
+/* Font Awesome social hover colors */
+.fa-facebook:hover {
+  color: #3B5998;
+}
+
+.fa-twitter:hover {
+  color: #55ACEE;
+}
+
+.fa-google-plus:hover {
+  color: #DD4B39;
+}
+
+.alert {
+  text-align: center;
+}
+
+/* Breadcrumb styles */
+.breadcrumb-container {
+  background: #f5f5f5;
+  padding: 8px 15px;
+  margin: 10px 0;
+  border-radius: 4px;
+}
+
+.breadcrumb {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: 13px;
+  background: transparent;
+}
+
+.breadcrumb li {
+  display: inline-block;
+}
+
+.breadcrumb li + li:before {
+  content: "/";
+  padding: 0 5px;
+  color: #999;
+}
+
+.breadcrumb .active {
+  color: #555;
+}
+
+/* Footer */
+.footer {
+  margin-top: 30px;
+  padding: 20px 0;
+  text-align: center;
+  font-size: 13px;
+  color: #666;
+  border-top: 1px solid #e7e7e7;
+}
+
+.footer a {
+  color: #333;
+  font-weight: bold;
+}
+
+.footer a:hover {
+  color: #007bff;
+}
+
+/* Search box */
+.search-box {
+  padding: 15px 0;
+  text-align: center;
+}
+
+.search-options {
+  margin-top: 10px;
+  text-align: center;
+}
+
+.search-author-select,
+.search-ankitha-select {
+  display: inline-block;
+  margin-left: 10px;
+}
+
+.search-author-select select,
+.search-ankitha-select select {
+  display: inline-block;
+  width: auto;
+  height: 30px;
+  font-size: 12px;
+}
+
+/* Total count box */
+.total-count-box {
+  text-align: center;
+  margin-bottom: 15px;
+  padding: 10px;
+  background: #f9f9f9;
+  border-radius: 4px;
+  font-size: 14px;
+}
+
+.total-count-box strong {
+  color: #0044CC;
+}
+
+/* Home page */
+.vachana_sangraha_heading {
+  margin: 10px 0;
+  text-align: center;
+  width: 100%;
+}
+
+.vachana_sangraha_heading h1 {
+  font-size: 28px;
+  color: #333;
+}
+
+.sangraha_desc {
+  text-align: center;
+  width: 100%;
+  margin: 15px 0;
+}
+
+.rand-vachana {
+  border: 2px solid #F2F1F0;
+  margin: 15px auto;
+  padding: 15px;
+  text-align: center;
+  max-width: 600px;
+  width: 90%;
+  border-radius: 4px;
+}
+
+.rand-vachana h3 {
+  margin-top: 0;
+  font-size: 20px;
+  color: #333;
+}
+
+.vachanakaara-name {
+  color: #0044CC;
+  overflow: hidden;
+  text-align: center;
+}
+
+.vachanakaara-name a {
+  color: #0044CC;
+}
+
+/* Box styles for listings */
+.box {
+  background: #fff;
+  float: left;
+  height: 200px;
+  margin: 0 10px 10px 0;
+  width: 150px;
+  border: 1px solid #ccc;
+  border-bottom: 2px solid #bbb;
+  border-top: 1px solid #ddd;
+  border-radius: 10px;
+}
+
+.box h5 {
+  text-align: center;
+  overflow: hidden;
+  margin: 5px;
+}
+
+/* Effect 5 shadow */
+.effect5 {
+  position: relative;
+}
+
+.effect5:before, .effect5:after {
+  z-index: -1;
+  position: absolute;
+  content: "";
+  bottom: 25px;
+  left: 10px;
+  width: 50%;
+  top: 80%;
+  max-width: 300px;
+  background: #777;
+  box-shadow: 0 35px 20px #777;
+  transform: rotate(-8deg);
+}
+
+.effect5:after {
+  transform: rotate(8deg);
+  right: 10px;
+  left: auto;
+}
+
+.vachana-show-box {
+  height: 140px;
+  margin: 5px;
+  overflow: hidden;
+}
+
+.vachanakaara-box {
+  height: 140px;
+  margin: 5px;
+  overflow: hidden;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+
+.vachanakaara-parichaya {
+  margin-top: 10px;
+  margin-left: 10px;
+  margin-right: 10px;
+  font-size: 12px;
+  overflow: hidden;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+
+/* Results list */
+.results_list_div {
+  text-align: center;
+  width: 100%;
+}
+
+.results_list_div a:hover {
+  text-decoration: none !important;
+  color: #0044CC !important;
+}
+
+/* Aksharamaale (alphabet grid) */
+.aksharamaale {
+  border: 2px solid #ddd;
+  padding: 8px 10px 4px;
+  margin-bottom: 10px;
+  border-radius: 4px;
+}
+
+.aksharamaale p {
+  margin: 0 0 6px;
+  font-weight: bold;
+}
+
+.aksharamaale a {
+  font-size: 14px;
+  line-height: 2;
+  padding: 2px 3px;
+}
+
+.aksharamaale a:hover {
+  background-color: #F5F2F0;
+  color: #0045CC;
+  text-decoration: none;
+}
+
+/* Vachana pop */
+.vachana-pop {
+  padding: 20px;
+  font-size: 16px;
+  line-height: 1.8;
+  background: #fafaf8;
+  border: 1px solid #e8e6e3;
+  border-radius: 4px;
+}
+
+.vachana-pop p {
+  padding: 15px;
+  margin: 0;
+  line-height: 1.8;
+}
+
+/* Loading more button */
+.load-more-vachanas {
+  display: inline-block;
+  padding: 8px 16px;
+  background-color: #0066cc;
+  color: white;
+  text-decoration: none;
+  border-radius: 4px;
+  margin-top: 15px;
+  transition: background-color 0.3s;
+  cursor: pointer;
+}
+
+.load-more-vachanas:hover {
+  background-color: #0055b0;
+  text-decoration: none;
+  color: white;
+}
+
+.lazy-loader {
+  clear: both;
+}
+
+/* Highlight */
+span.hilite1 {
+  background: #3A87AD;
+  font-family: arial;
+  font-size: 15px;
+  font-weight: bold;
+  color: white !important;
+}
+
+/* Pagination */
+.apple_pagination {
+  background: #f1f1f1;
+  border: 1px solid #e5e5e5;
+  text-align: center;
+  padding: 1em;
+  cursor: default;
+  clear: both;
+}
+
+.apple_pagination a, .apple_pagination span {
+  padding: 0.2em 0.3em;
+}
+
+.apple_pagination .disabled {
+  color: #aaaaaa;
+}
+
+.apple_pagination .current {
+  font-style: normal;
+  font-weight: bold;
+  background-color: #bebebe;
+  display: inline-block;
+  width: 1.4em;
+  height: 1.4em;
+  line-height: 1.5;
+  border-radius: 1em;
+  text-shadow: rgba(255, 255, 255, 0.8) 1px 1px 1px;
+}
+
+.apple_pagination a {
+  text-decoration: none;
+  color: black;
+}
+
+.apple_pagination a:hover, .apple_pagination a:focus {
+  text-decoration: underline !important;
+  color: white !important;
+}
+
+/* Navbar customization */
+.navbar-default {
+  background-color: #fafafa;
+  border-color: #e7e7e7;
+}
+
+.navbar-default .navbar-brand {
+  display: inline-flex;
+  align-items: center;
+  padding: 15px;
+  min-width: 200px;
+}
+
+.navbar-default .navbar-brand .brand-logo {
+  height: 28px;
+  width: auto;
+  margin-right: 6px;
+  vertical-align: middle;
+}
+
+.navbar-default .navbar-brand sub {
+  font-size: 50%;
+}
+
+.navbar-default .navbar-nav > li > a {
+  color: #333;
+}
+
+.navbar-default .navbar-nav > li > a:hover,
+.navbar-default .navbar-nav > li > a:focus {
+  color: #007bff;
+  background-color: transparent;
+}
+
+.navbar-default .navbar-nav > .active > a,
+.navbar-default .navbar-nav > .active > a:hover,
+.navbar-default .navbar-nav > .active > a:focus {
+  color: #007bff;
+  background-color: transparent;
+}
+
+.social-nav > li > a {
+  padding: 15px 10px !important;
+}
+
+/* Start letter header */
+.start_letter_header {
+  font-size: 20px;
+}
+
+.vowels_count {
+  font-size: 10px;
+}
+
+/* Keyword pill style (matching vachana.sanchaya.net) */
+.start_letter_keyword_list {
+  overflow-x: hidden;
+  word-wrap: break-word;
+}
+
+.keyword-pill {
+  margin: 3px;
+  padding: 4px 8px;
+  background: #f5f5f0;
+  border: 1px solid #e0ddd5;
+  border-radius: 3px;
+  white-space: nowrap;
+  display: inline-block;
+  max-width: 100%;
+}
+.keyword-pill:hover {
+  background: #eae8e0 !important;
+  border-color: #c5c0b0 !important;
+}
+.keyword-pill a, .keyword-pill a:hover, .keyword-pill a:focus, .keyword-pill a:active {
+  background: transparent !important;
+  text-decoration: none !important;
+  outline: none !important;
+  font-size: 14px;
+  color: #333;
+}
+
+/* Keyword stats */
+.keyword-results-container {
+  line-height: 2.2;
+}
+
+.keyword-item {
+  margin-right: 8px;
+  white-space: nowrap;
+}
+
+.keyword-item a {
+  font-size: 14px;
+}
+
+/* IME selector hidden */
+.imeselector, .imeselector-toggle {
+  display: none !important;
+}
+
+/* Poem card link - remove default link styling */
+a.modal-pop-a, a.modal-pop-a:hover, a.modal-pop-a:focus, a.modal-pop-a:active {
+  color: inherit !important;
+  text-decoration: none !important;
+  outline: none !important;
+  cursor: pointer;
+}
+
+/* Author card link - remove default link styling */
+a.author-card-link, a.author-card-link:hover, a.author-card-link:focus, a.author-card-link:active {
+  color: inherit !important;
+  text-decoration: none !important;
+  outline: none !important;
+  display: block;
+}
+
+/* Author info pairs in popup */
+.author-info-pair {
+  padding: 2px 0;
+  border-bottom: 1px solid #eee;
+}
+.author-info-pair:last-child {
+  border-bottom: none;
+}
+.author-info-key {
+  font-weight: bold;
+  color: #8B4513;
+}
+.author-info-value {
+  color: #333;
+}

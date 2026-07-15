@@ -1,0 +1,17 @@
+<div class="breadcrumb-container">
+  <ol class="breadcrumb">
+    <li><a href="<%= root_path %>">ಮುಖಪುಟ</a></li>
+    <% if params[:controller] == 'authors' && params[:action] == 'index' %>
+      <li class="active">ದಾಸರು</li>
+    <% elsif params[:controller] == 'poems' && params[:action] == 'index' %>
+      <li class="active">ಕೀರ್ತನೆಗಳು</li>
+    <% elsif params[:controller] == 'poems' && params[:action] == 'search' %>
+      <li><a href="<%= poems_path %>">ಕೀರ್ತನೆಗಳು</a></li>
+      <li class="active">ಹುಡುಕಾಟ ಫಲಿತಾಂಶಗಳು</li>
+    <% elsif params[:controller] == 'key_words' %>
+      <li class="active">ಸಂಶೋಧನೆ</li>
+    <% elsif params[:controller] == 'homes' && params[:action] == 'index' %>
+      <li class="active">ದಾಸ ಸಂಚಯ</li>
+    <% end %>
+  </ol>
+</div>

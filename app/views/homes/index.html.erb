@@ -1,0 +1,18 @@
+<div class="vachana_sangraha_heading">
+  <h1><%= t :menu_brand_name %></h1>
+</div>
+
+<div class="sangraha_desc">
+  <p>
+    ಈ <%= t(:poem) %> ಸಂಗ್ರಹದಲ್ಲಿ ಒಟ್ಟು <strong><%= Poem.count %></strong> ಕ್ಕೂ ಹೆಚ್ಚು <%= t(:poem) %>ಗಳಿವೆ.
+    <%= t(:poem) %>ಗಳಲ್ಲಿರುವ ಒಟ್ಟು ಪದಗಳ ಸಂಖ್ಯೆ <strong><%= KeyWord.count %></strong> ಕೂ ಹೆಚ್ಚು.
+  </p>
+
+  <% if @poem %>
+    <div class="rand-vachana">
+      <h3><%= t :today_poem %></h3>
+      <p><%= clean_poem @poem.poem_text %></p>
+      <span class="vachanakaara-name" style="margin-left:20%;"> --- <%= @poem.author.name %></span>
+    </div>
+  <% end %>
+</div>

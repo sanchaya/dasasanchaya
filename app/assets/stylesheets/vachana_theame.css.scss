@@ -1,0 +1,249 @@
+.about-paragraph {
+  border: 1px solid #F2F1F0;
+  min-height: 700px;
+}
+
+.about-paragraph p {
+  padding: 10px;
+}
+
+.advance_search_div {
+  text-align: center;
+  width: 100%;
+}
+
+.advanced_search_box {
+  margin: -2% 0 1%;
+  text-align: center;
+  width: 95%;
+}
+
+.advanced_search_box a {
+  color: #0044CC;
+  border: 2px solid #F8F8F8;
+}
+
+.back-button {
+  float: right;
+  margin: 1%;
+  width: 4%;
+}
+
+.back-button-show {
+  margin: 0 0 9px 40px;
+}
+
+.brand:hover, .advanced_search_box a:hover {
+  background-color: #F5F2F0;
+}
+
+.btn-count-size {
+  height: 25px;
+  width: 100px;
+}
+
+.btn-primary:visited {
+  color: #FFFFFF;
+}
+
+.click_for_more {
+  clear: both;
+  padding: 25px 0 0;
+}
+
+.col-centered {
+  float: none;
+  margin: 0 auto;
+  width: 25%;
+}
+
+.graph-space {
+  height: auto;
+  min-height: 250px;
+  overflow: visible;
+  background: none;
+  padding: 10px 0;
+}
+
+.letter_list {
+  font-size: 17px;
+  margin: 10px;
+}
+
+.load-more-vachanas {
+  clear: both;
+  float: right;
+  color: white;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.modal-footer-left {
+  float: left;
+}
+
+.navbar-inner .brand-logo {
+  height: 24px;
+  width: auto;
+  margin-right: 6px;
+  vertical-align: middle;
+}
+
+.navbar-inner a sub {
+  font-size: 50%;
+}
+
+.page-note {
+  border: 2px solid #f2f1f0;
+  margin-left: 25%;
+  text-align: center;
+  width: 50%;
+}
+
+.poem-count {
+  text-align: center;
+  font-size: 16px;
+  margin-bottom: 15px;
+}
+
+.poem-count .badge {
+  background-color: #4787AD;
+  color: white;
+  padding: 3px 7px;
+  border-radius: 10px;
+  font-size: 14px;
+}
+
+.social-nav-right {
+  padding: 10px !important;
+}
+
+.total_count {
+  margin-bottom: 10px;
+}
+
+.vacha_lists {
+  height: 500px;
+  overflow-y: auto;
+  margin-left: 40px;
+}
+
+.vachana-number-search {
+  text-align: right;
+  width: 79%;
+}
+
+.vachana_search_form {
+  text-align: center;
+}
+
+.vachana_sangraha_heading {
+  margin: 10px;
+  text-align: center;
+  width: 100%;
+}
+
+.sangraha_menu {
+  font-size: 20px;
+  margin: 10px;
+  text-align: center;
+  width: 100%;
+}
+
+.vachana-wiki-info {
+  max-width: 800px;
+  width: 90%;
+  margin: auto;
+  text-align: left;
+  box-sizing: border-box;
+}
+
+.vachana-wiki-info hr {
+  clear: both;
+  margin: 0px;
+}
+
+.vachanakaara-icon-link {
+  margin: 5px;
+}
+
+.vachanakaara-icon-link:hover {
+  background-color: #F5F2F0;
+}
+
+.vachanakaara-list a:hover {
+  background-color: wheat;
+  color: #006DCC;
+  font-size: 17px;
+}
+
+.vachanakaara-name a {
+  color: #0044CC;
+}
+
+.vachana-full-search {
+  text-align: center;
+  width: 100%;
+}
+
+.word_lists {
+  height: 500px;
+  overflow-y: auto;
+}
+
+.start_letter_header {
+  font-size: 20px;
+}
+
+@media (min-width: 768px) {
+  .navbar > .container {
+    display: flex;
+    align-items: center;
+  }
+
+  .navbar-header {
+    flex: 0 0 auto;
+  }
+
+  .navbar-collapse.collapse {
+    flex: 1;
+    display: flex !important;
+    justify-content: center;
+  }
+
+  .navbar-center {
+    display: flex;
+    justify-content: center;
+  }
+
+  .navbar-center.nav.navbar-nav {
+    float: none;
+    display: flex;
+  }
+
+  .navbar-center.nav.navbar-nav > li {
+    float: none;
+    display: inline-block;
+  }
+
+  .navbar-right.social-nav {
+    margin-left: auto;
+  }
+}
+
+@media (max-width: 767px) {
+  .navbar-center .nav.navbar-nav {
+    justify-content: center;
+  }
+
+  .search-author-select,
+  .search-ankitha-select {
+    display: block;
+    margin: 5px 0;
+  }
+}
+
+.alert-error {
+  text-align: center;
+  padding: 10px !important;
+}

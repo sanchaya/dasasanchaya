@@ -1,0 +1,43 @@
+<nav class="navbar navbar-default navbar-fixed-top">
+  <div class="container">
+    <div class="navbar-header">
+      <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#main-navbar">
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+      </button>
+      <%= link_to root_path, class: "navbar-brand" do %>
+        <%= image_tag "/images/sanchaya-logo.png", alt: "ದಾಸ ಸಂಚಯ ಲೋಗೋ", class: "brand-logo" %>
+        <strong><%= t :menu_brand_name %></strong><sub> v1.0 </sub>
+      <% end %>
+    </div>
+    <div class="collapse navbar-collapse" id="main-navbar">
+      <ul class="nav navbar-nav navbar-center">
+        <li class="<%= 'active' if params[:controller] == 'authors' %>">
+          <%= link_to t(:menu_bar_author), authors_path %>
+        </li>
+        <li class="<%= 'active' if params[:controller] == 'poems' %>">
+          <%= link_to t(:menu_bar_poem), poems_path %>
+        </li>
+        <li class="<%= 'active' if params[:controller] == 'key_words' %>">
+          <%= link_to "ಸಂಶೋಧನೆ", key_words_path %>
+        </li>
+        <li><%= link_to t(:menu_bar_glossary), "#" %></li>
+        <li><%= link_to t(:menu_bar_contact_us), "#" %></li>
+        <li><%= link_to t(:menu_bar_about_us), "#" %></li>
+      </ul>
+      <ul class="nav navbar-nav navbar-right social-nav">
+        <li>
+          <%= link_to "https://www.facebook.com/kannadasanchaya", target: "_blank" do %>
+            <i class="fa fa-facebook fa-lg"></i>
+          <% end %>
+        </li>
+        <li>
+          <%= link_to "https://twitter.com/_sanchaya", target: "_blank" do %>
+            <i class="fa fa-twitter fa-lg"></i>
+          <% end %>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>

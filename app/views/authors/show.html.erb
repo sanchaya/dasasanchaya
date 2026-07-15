@@ -1,0 +1,40 @@
+<h1><%= @author.name %></h1>
+
+<% pairs = @author.parsed_information %>
+
+<div class="box effect5" style="width:auto;height:auto;float:none;padding:20px;margin-bottom:20px;">
+  <% pairs.each do |pair| %>
+    <div class="author-info-pair">
+      <span class="author-info-key"><%= pair[:key] %> :</span>
+      <span class="author-info-value"><%= pair[:value] %></span>
+    </div>
+  <% end %>
+</div>
+
+<% if @poems.any? %>
+  <h3>ಕೀರ್ತನೆಗಳು</h3>
+  <div class="row">
+    <div class="col-md-2">
+      <p style="text-align:center;">ಪ್ರಾರಂಭದ ಅಕ್ಷರದ ಹುಡುಕು</p>
+      <div class="aksharamaale">
+        <% @poem_concordances.each do |pc| %>
+          <%= link_to pc.name, author_path(@author, start_letter: pc.name) %>
+          <span class="vowels_count">(<%= pc.count %>)</span>
+        <% end %>
+      </div>
+    </div>
+    <div class="col-md-10">
+      <div class="results_list_div">
+        <div class="lazy-container" data-next-page="<%= @poems.next_page %>" data-start-letter="<%= params[:start_letter] %>">
+          <%= render 'poems/poem_items' %>
+        </div>
+        <% if @poems.next_page %>
+          <div class="lazy-loader" style="text-align:center;padding:20px;">
+            <p class="lazy-loader-msg">ಇನ್ನಷ್ಟು ಕೀರ್ತನೆಗಳಿವೆ</p>
+            <button class="btn btn-primary load-more-btn">ಇನ್ನಷ್ಟು...</button>
+          </div>
+        <% end %>
+      </div>
+    </div>
+  </div>
+<% end %>

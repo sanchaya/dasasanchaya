@@ -1,0 +1,14 @@
+<div class="praramba_para">
+  <p><span class="start_letter_header"><%= params[:start_letter] %></span> ಮೊದಲ ಪದದ ಹೆಸರಿರುವ ವಚನಕಾರರು</p>
+</div>
+
+<div class="lazy-container" data-next-page="<%= @authors.next_page %>" data-start-letter="<%= params[:start_letter] %>">
+  <%= render 'author_items' %>
+</div>
+
+<% if @authors.next_page %>
+  <div class="lazy-loader" style="text-align:center;padding:20px;">
+    <p class="lazy-loader-msg">ಇನ್ನಷ್ಟು ವಚನಕಾರರಿದ್ದಾರೆ</p>
+    <button class="btn btn-primary load-more-btn">ಇನ್ನಷ್ಟು...</button>
+  </div>
+<% end %>

@@ -1,0 +1,21 @@
+<% @authors.each do |author| %>
+  <a href="<%= author_path(author) %>" class="author-card-link">
+    <div class="box effect5 vachanakaara-box">
+      <h5><%= author.name %></h5>
+      <div class="vachanakaara-parichaya">
+        <% pairs = author.parsed_information %>
+        <% if pairs.any? %>
+          <% pairs.first(4).each do |pair| %>
+            <div>
+              <strong><%= pair[:key] %>:</strong> <%= pair[:value].truncate(60) %>
+            </div>
+          <% end %>
+        <% else %>
+          <span>-----</span>
+        <% end %>
+      </div>
+    </div>
+  </a>
+<% end %>
+<span class="lazy-next-page" style="display:none;"><%= @authors.next_page %></span>
+
