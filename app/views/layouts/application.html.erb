@@ -1,32 +1,35 @@
 <!DOCTYPE html>
-<html lang="kn">
+<html lang="<%= I18n.locale == :en ? 'en' : 'kn' %>">
 <head>
   <meta charset="utf-8">
   <meta http-equiv="X-UA-Compatible" content="IE=Edge,chrome=1">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title><%= t :brand_title %></title>
-  <meta name="description" content="ದಾಸ ಸಾಹಿತ್ಯ ಸಂಶೋಧನೆ ಹಾಗೂ ಅಧ್ಯಯನ ವೇದಿಕೆ" />
-  <meta name="keywords" content="ದಾಸರು, ಕೀರ್ತನೆ, ದಾಸ ಸಾಹಿತ್ಯ, ಕನ್ನಡ, ಸಂಚಯ" />
-  <link rel="canonical" href="<%= request.original_url %>" />
+  <title><%= page_title %></title>
+  <meta name="description" content="<%= page_description %>" />
+  <meta name="keywords" content="<%= page_keywords %>" />
+  <link rel="canonical" href="<%= page_canonical %>" />
   <link rel="shortcut icon" href="/favicon.ico" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 
   <link rel="stylesheet" href="https://fonts.googleapis.com/earlyaccess/notosanskannada.css">
 
   <!-- Open Graph -->
-  <meta property="og:title" content="ದಾಸ ಸಂಚಯ" />
-  <meta property="og:description" content="ದಾಸ ಸಾಹಿತ್ಯ ಸಂಶೋಧನೆ ಹಾಗೂ ಅಧ್ಯಯನ ವೇದಿಕೆ" />
-  <meta property="og:url" content="<%= request.original_url %>" />
-  <meta property="og:site_name" content="ದಾಸ ಸಂಚಯ" />
-  <meta property="og:locale" content="kn_IN" />
-  <meta property="og:type" content="website" />
-  <meta property="og:image" content="https://fonts.sanchaya.net/img/sanchaya-logo.png" />
+  <meta property="og:title" content="<%= page_og[:title] %>" />
+  <meta property="og:description" content="<%= page_og[:description] %>" />
+  <meta property="og:url" content="<%= page_og[:url] %>" />
+  <meta property="og:site_name" content="<%= page_og[:site_name] %>" />
+  <meta property="og:locale" content="<%= page_og[:locale] %>" />
+  <meta property="og:type" content="<%= page_og[:type] %>" />
+  <meta property="og:image" content="<%= page_og[:image] %>" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="<%= page_og[:alt] %>" />
 
   <!-- Twitter Card -->
-  <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="ದಾಸ ಸಂಚಯ" />
-  <meta name="twitter:description" content="ದಾಸ ಸಾಹಿತ್ಯ ಸಂಶೋಧನೆ ಹಾಗೂ ಅಧ್ಯಯನ ವೇದಿಕೆ" />
-  <meta name="twitter:site" content="@_sanchaya" />
+  <meta name="twitter:card" content="<%= page_twitter[:card] %>" />
+  <meta name="twitter:title" content="<%= page_twitter[:title] %>" />
+  <meta name="twitter:description" content="<%= page_twitter[:description] %>" />
+  <meta name="twitter:site" content="<%= page_twitter[:site] %>" />
 
   <!-- Bootstrap 3 CSS -->
   <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css" integrity="sha384-BVYiiSIFeK1dGmJRAkycuHAHRg32OmUcww7on3RYdg4Va+PmSTsz/K68vbdEjh4u" crossorigin="anonymous">
@@ -46,6 +49,16 @@
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
     gtag('config', 'UA-3727897-34');
+  </script>
+
+  <!-- JSON-LD Website Structured Data with SearchAction -->
+  <script type="application/ld+json">
+    <%= page_structure_data.to_json.html_safe %>
+  </script>
+
+  <!-- JSON-LD BreadcrumbList Structured Data -->
+  <script type="application/ld+json">
+    <%= page_breadcrumb_structure_data.to_json.html_safe %>
   </script>
 </head>
 <body>
