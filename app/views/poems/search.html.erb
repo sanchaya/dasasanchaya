@@ -27,11 +27,18 @@
 </div>
 
 <script type="text/javascript">
+  window.searchTerm = "<%= params[:poem] %>";
   jQuery(function() {
+    applySearchHighlight();
+  });
+
+  function applySearchHighlight(container) {
+    if (!window.searchTerm) return;
+    var $target = container ? $(container) : $(document);
     var options = {
       exact: "partial",
-      keys: "<%= params[:poem] %>"
+      keys: window.searchTerm
     };
-    jQuery(document).SearchHighlight(options);
-  });
+    $target.SearchHighlight(options);
+  }
 </script>

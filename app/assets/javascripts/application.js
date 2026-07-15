@@ -87,6 +87,9 @@ var lazyLoad = {
         container.data('next-page', null);
         $('.lazy-loader').hide();
       }
+      if (typeof applySearchHighlight === 'function') {
+        applySearchHighlight(container);
+      }
       self.loading = false;
     }).fail(function() {
       self.loading = false;
@@ -95,3 +98,10 @@ var lazyLoad = {
     });
   }
 };
+
+// Highlight search terms in modal popups when they are shown
+$(document).on('show.bs.modal', '.modal', function() {
+  if (typeof applySearchHighlight === 'function') {
+    applySearchHighlight(this);
+  }
+});
