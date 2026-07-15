@@ -4,6 +4,18 @@ LanguageMining::Application.routes.draw do
 
   # You can have the root of your site routed with "root"
   root 'homes#index'
+
+  # SEO-friendly routes for poems with slug support
+  get 'poems/:id/:slug' => 'poems#show', as: :poem_with_slug
+  get 'poems/:start_letter' => 'poems#index', as: :poems_by_letter
+  
+  # SEO-friendly routes for authors with slug support
+  get 'authors/:id/:slug' => 'authors#show', as: :author_with_slug
+  get 'authors/:start_letter' => 'authors#index', as: :authors_by_letter
+
+  # Sitemap
+  get 'sitemap.xml' => 'sitemap#index', as: :sitemap
+  
   resources :poems do
     collection do
       get 'search'

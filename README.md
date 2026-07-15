@@ -11,6 +11,18 @@ Dasa Sahitya digital archive — a Rails 4.2 application for browsing, searching
 - **Author pages** (`/authors/:id`) — shows parsed author metadata (birth place, time period, guru, pen name, etc.) with their poems listed below
 - **Annotation** — hypothes.is embedded for collaborative annotation of poem text
 
+### SEO, URL hashing & scraping protection (ported from vachana.sanchaya.net)
+
+- **SEO meta tags** — `SeoHelper` (`app/helpers/seo_helper.rb`) sets page `<title>`, description, keywords, and canonical URL. Per-action overrides live in `PoemsController` and `AuthorsController`.
+- **Open Graph + Twitter Cards** — the layout (`app/views/layouts/application.html.erb`) emits `og:*` and `twitter:*` tags plus JSON-LD `SearchAction` and `BreadcrumbList` structured data for rich results.
+- **Hashed / slugged URLs** — poems and authors are now reachable at SEO-friendly, hash/slug-based paths:
+  - `GET /poems/:id/:slug` → `PoemsController#show` (`poem_with_slug_path`)
+  - `GET /authors/:id/:slug` → `AuthorsController#show` (`author_with_slug_path`)
+  - `GET /poems/:start_letter` and `GET /authors/:start_letter` for letter-paginated indexes (`poems_by_letter_path`, `authors_by_letter_path`)
+  - The `show` actions 301-redirect the bare `/poems/:id` and `/authors/:id` URLs to their slugged equivalents so search engines index one canonical URL.
+- **XML sitemap** — `SitemapController` (`/sitemap.xml`) emits `loc`/`lastmod`/`changefreq`/`priority` for the home page, every letter index, and every poem/author record.
+- **Scraping protection** — `config/initializers/throttles.rb` (Rack::Attack) blocks known bots (Amazonbot, AhrefsBot, GPTBot, SemrushBot, Baiduspider, etc.) and throttles traffic per IP: general requests (300/5min), poem search (20/min), autocomplete (10/min), and author index (20/min).
+
 ### New features since last documentation:
 
 - **Improved lazy loading** — replaced auto-scroll with manual "load more" buttons (ಇನ್ನಷ್ಟು…) that appear below the last row of cards instead of spilling to the right side.
@@ -73,11 +85,16 @@ The `Author#parsed_information` method splits the `information` field by newline
 | `/` | Homes#index | Landing page |
 | `/poems` | Poems#index | Poem list with letter concordance sidebar |
 | `/poems?start_letter=ಅ` | Poems#index | Filtered by starting letter |
+| `/poems/:start_letter` | Poems#index | Letter-paginated index (`poems_by_letter_path`) |
+| `/poems/:id/:slug` | Poems#show | SEO slugged poem page (`poem_with_slug_path`) |
 | `/poems/search?poem=...` | Poems#search | Search results with letter sidebar + stats |
 | `/authors` | Authors#index | Author list with letter concordance |
+| `/authors/:start_letter` | Authors#index | Letter-paginated index (`authors_by_letter_path`) |
 | `/authors/:id` | Authors#show | Author metadata + their poems |
+| `/authors/:id/:slug` | Authors#show | SEO slugged author page (`author_with_slug_path`) |
 | `/key_words` | KeyWords#index | Alphabetical keyword index |
 | `/key_words?start_letter=ಕ` | KeyWords#index | Keywords by starting letter |
+| `/sitemap.xml` | Sitemap#index | XML sitemap for crawlers |
 
 ## Recent changes
 
